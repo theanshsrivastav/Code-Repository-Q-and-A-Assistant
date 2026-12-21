@@ -1,0 +1,26 @@
+# Web API
+fastapi==0.168.4
+uvicorn==0.58.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+python-dotenv==1.2.4
+httpx==0.29.0
+
+# Database, Redis & Background Worker
+sqlalchemy==2.1.10
+psycopg[binary]==3.3.10
+redis==8.2.1
+celery==5.7.0
+
+# Code Parsing & Vector Search
+tree-sitter==0.27.0
+tree-sitter-python==0.25.0
+qdrant-client==1.20.1
+
+# Embeddings, Reranking & LLM
+sentence-transformers==6.3.0
+groq==1.7.0
+
+# Testing & Linting
+pytest==9.2.0
+ruff==0.17.8

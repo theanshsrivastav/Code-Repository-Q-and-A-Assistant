@@ -1,0 +1,35 @@
+# Environment and secrets
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Data / clones / runtime artifacts
+data/
+cloned_repos/
+qdrant_storage/
+postgres_data/
+redis_data/
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+
+# Eval outputs (keep .gitkeep and results.md)
+backend/eval/results/*.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
