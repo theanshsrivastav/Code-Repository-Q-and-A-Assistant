@@ -1,0 +1,21 @@
+[
+  {
+    "id": "FAKE-EXAMPLE-001",
+    "repo": "example-owner/example-repo",
+    "commit": "0000000000000000000000000000000000000000",
+    "type": "locate",
+    "question": "FAKE EXAMPLE - replace this file with your own hand-written questions. Where is the imaginary widget serialized?",
+    "gold_spans": [
+      {
+        "path": "src/example_widget.py",
+        "start_line": 10,
+        "end_line": 28
+      }
+    ],
+    "key_facts": [
+      "Clearly fake example showing the exact JSON schema expected by eval/run_eval.py."
+    ],
+    "answerable": true,
+    "notes": "Delete or ignore this file; run_eval.py skips filenames containing 'fake' by default."
+  }
+]
