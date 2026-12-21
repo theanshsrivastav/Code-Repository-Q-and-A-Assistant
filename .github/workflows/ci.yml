@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend-checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install backend test dependencies (no GPU/external services needed)
+        run: |
+          python -m pip install --upgrade pip
+          grep -v '^sentence-transformers==' requirements.txt | pip install -r /dev/stdin
+
+      - name: Lint with ruff
+        run: ruff check --select E,F,W,I,UP --ignore E501 app eval scripts tests
+
+      - name: Run unit, worker, and retrieval-regression tests
+        run: python -m pytest -v tests
