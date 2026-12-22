@@ -1,0 +1,25 @@
+# Secrets (must never be baked into an image layer)
+.env
+*.env
+!.env.example
+
+# Virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Local runtime data & eval artifacts
+data/
+cloned_repos/
+eval/results/*.json
+
+# Git / OS / IDE
+.git/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

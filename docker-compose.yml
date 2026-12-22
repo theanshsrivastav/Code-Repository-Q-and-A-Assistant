@@ -40,10 +40,11 @@ services:
       retries: 10
 
   api:
+    image: repo-qa-backend:latest
     build:
       context: ./backend
     env_file:
-      - ./backend/.env.example
+      - ./backend/.env
     environment:
       DATABASE_URL: postgresql+psycopg://repoqa:repoqa@postgres:5432/repoqa
       REDIS_BROKER_URL: redis://redis:6379/0
@@ -70,11 +71,10 @@ services:
       retries: 10
 
   worker:
-    build:
-      context: ./backend
+    image: repo-qa-backend:latest
     command: celery -A app.workers.celery_app:celery_app worker --loglevel=info --concurrency=1
     env_file:
-      - ./backend/.env.example
+      - ./backend/.env
     environment:
       DATABASE_URL: postgresql+psycopg://repoqa:repoqa@postgres:5432/repoqa
       REDIS_BROKER_URL: redis://redis:6379/0

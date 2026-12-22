@@ -33,3 +33,8 @@ backend/eval/results/*.json
 Thumbs.db
 .vscode/
 .idea/
+
+
+# Private notes
+BUILD_LOG.md
+docs/*
