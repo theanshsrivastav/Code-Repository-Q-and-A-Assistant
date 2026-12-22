@@ -36,5 +36,5 @@ Thumbs.db
 
 
 # Private notes
-BUILD_LOG.md
-docs/*
+/BUILD_LOG.md
+docs/
