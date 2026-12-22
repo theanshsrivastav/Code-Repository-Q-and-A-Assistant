@@ -2,8 +2,6 @@
 
 Paste a public Python GitHub repository URL, index it in the background, and ask questions about the codebase. Every answer cites exact `file:start-end` ranges, and the backend **programmatically verifies** each citation against the retrieved chunks and real files on disk.
 
-> Built as a clean, interview-explainable portfolio project. Every file is small, typed, and documented in [`docs/EXPLAINED.md`](docs/EXPLAINED.md) and [`docs/INTERVIEW_NOTES.md`](docs/INTERVIEW_NOTES.md).
-
 ---
 
 ## Architecture
@@ -27,7 +25,7 @@ flowchart LR
 
 ## Why Each Technology Exists
 
-| Technology | One-sentence reason it is here |
+| Technology | One-sentence reason |
 |---|---|
 | **FastAPI + Uvicorn** | Async-ready REST API with automatic Pydantic validation and OpenAPI docs. |
 | **Celery** | Runs slow cloning, parsing, and embedding jobs in the background with retries, timeouts, and acks-late reliability. |
@@ -147,13 +145,3 @@ Populated as you run experiments E0–E4 (see `backend/eval/results.md` for auto
 - **No Alembic migrations** — uses `Base.metadata.create_all()` for simplicity.
 - **Exact-match answer cache** — normalized string key misses paraphrased questions.
 - **No per-repo distributed lock** — concurrent re-indexes on the same repo could race on `repo.status`.
-
----
-
-## Checklist: What You Must Do Yourself
-
-- [ ] **Pin 2 public Python repos** (small/medium, clean code, record their commit hashes).
-- [ ] **Write 40+ hand-crafted eval questions** across `locate`, `flow`, `callers`, `behavior`, `config`, plus unanswerable questions (use `scripts/list_symbols.py` to get exact line ranges; replace/ignore `example_fake_question.json`).
-- [ ] **Run experiments E0–E4** (`fixed` vs `code` chunking, `dense` vs `hybrid`, `rerank off` vs `on`) and copy real metrics from `backend/eval/results.md` into the Results Table above.
-- [ ] **Deploy a limited demo** (set `ALLOWED_REPO_PREFIXES`, `MAX_REPO_SIZE_MB`, `MAX_FILE_COUNT`, and strict rate limits so public traffic cannot exhaust your Groq quota).
-- [ ] **Record a 2-minute demo video** (index a repo → ask a question → click a citation chip → show highlighted lines → mention one real experiment tradeoff).
